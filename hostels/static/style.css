@@ -1,0 +1,147 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #e0f7fa, #fce4ec);
+    color: #333;
+}
+
+.navbar {
+    background: #007bff;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h1 {
+    font-size: 22px;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.navbar ul li a:hover {
+    color: #ffe082;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    padding: 20px;
+}
+
+form {
+    text-align: center;
+    margin: 20px 0;
+}
+
+input[type=text] {
+    padding: 12px;
+    width: 280px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s;
+}
+
+input[type=text]:focus {
+    border-color: #007bff;
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    background: #ff4081;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: 8px;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #d81b60;
+}
+
+.hostel-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.hostel-card {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hostel-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0px 6px 16px rgba(0,0,0,0.2);
+}
+
+.hostel-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.hostel-card h2 {
+    margin: 10px 0;
+    color: #007bff;
+}
+
+.hostel-card p {
+    margin: 6px 0;
+    color: #444;
+    font-size: 14px;
+}
+
+.hostel-card h3 {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #ff4081;
+}
+
+.hostel-card ul {
+    padding-left: 18px;
+    margin: 6px 0 12px;
+}
+
+.hostel-card ul li {
+    margin-bottom: 4px;
+    font-size: 13px;
+}
+
+footer {
+    margin-top: 40px;
+    background: #007bff;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    border-radius: 8px 8px 0 0;
+}

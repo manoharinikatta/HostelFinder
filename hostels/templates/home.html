@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Finder</title>
+    <link rel="stylesheet" href="{% static 'hostels/style.css' %}">
+</head>
+<body>
+
+<div class="navbar">
+    <h1>🏠 Hostel Finder</h1>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</div>
+
+<div class="container">
+    <form method="GET">
+        <input type="text" name="q" placeholder="Search by city..." value="{{ request.GET.q }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="hostel-list">
+        {% for hostel in hostels %}
+        <div class="hostel-card">
+            {% if hostel.image %}
+                <img src="{{ hostel.image.url }}" alt="{{ hostel.name }}">
+            {% endif %}
+            <h2>{{ hostel.name }}</h2>
+            <p><strong>Address:</strong> {{ hostel.address }}</p>
+            <p><strong>City:</strong> {{ hostel.city }}</p>
+            <p><strong>Room Type:</strong> {{ hostel.room_type }}</p>
+            <p><strong>Rent:</strong> ₹{{ hostel.rent_per_month }}</p>
+            <p><strong>AC Price:</strong> ₹{{ hostel.ac_price }} | Non-AC: ₹{{ hostel.non_ac_price }}</p>
+            <p><strong>Self Cooking:</strong> {{ hostel.self_cooking|yesno:"Yes,No" }}</p>
+
+            <h3>Facilities</h3>
+            <ul>
+                {% for f in hostel.facilities.all %}
+                    <li>{{ f.name }}</li>
+                {% empty %}
+                    <li>No facilities listed</li>
+                {% endfor %}
+            </ul>
+
+            <h3>Food Menu</h3>
+            <ul>
+                {% for menu in hostel.foodmenu.all %}
+                    <li><b>{{ menu.day }}</b>: {{ menu.breakfast }} | {{ menu.lunch }} | {{ menu.dinner }}</li>
+                {% empty %}
+                    <li>No menu available</li>
+                {% endfor %}
+            </ul>
+
+            <p><strong>Contact:</strong> {{ hostel.contact }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<footer>
+    <p>© 2025 Hostel Finder | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
